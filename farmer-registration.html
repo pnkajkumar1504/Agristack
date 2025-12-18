@@ -1,0 +1,83 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" class="re">
+</head>
+<body>
+    <header class="header">
+        <h1>Farmer Registration Form</h1>
+        <a href="dashboard.html" class="logout-btn">← Back to Home</a>
+    </header>
+
+    <main class="form-container">
+        
+        <form class="registration-form" action="/submit-registration" method="POST">
+            <h2>Personal and Contact Details</h2>
+
+            <div class="form-grid">
+                
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth (DoB):</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="aadhar">Aadhar No.:</label>
+                    <input type="text" id="aadhar" name="aadhar" pattern="\d{12}" title="12 digits only" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mobile">Mobile:</label>
+                    <input type="tel" id="mobile" name="mobile" pattern="\d{10}" title="10 digits only" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="family-valley">Family/Group Name (Optional):</label>
+                    <input type="text" id="family-valley" name="family-valley">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-date">Registration Date:</label>
+                    <input type="date" id="reg-date" name="reg-date" value="2025-12-14" disabled>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h2>Location Details</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="dist">District:</label>
+                    <input type="text" id="dist" name="dist" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="block">Block:</label>
+                    <input type="text" id="block" name="block" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="village">Village:</label>
+                    <input type="text" id="village" name="village" required>
+                </div>
+                
+            </div>
+            
+            <button type="submit" class="submit-btn">Submit Registration</button>
+            
+        </form>
+
+    </main>
+</body>
+</html>

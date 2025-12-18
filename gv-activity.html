@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gyan Wahan Log Module</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2c3e50;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: #6f42c1;
+      color: #fff;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+
+    .status {
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .open {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .closed {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-open {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-close {
+      background: #dc3545;
+      color: white;
+      margin-left: 5px;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Gyan Wahan Log Module</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Log ID</th>
+        <th>Center Name</th>
+        <th>Activity</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="logTable">
+      <!-- JS Generated Rows -->
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const gyanVatikaLogs = [
+    {
+      id: "GVL101",
+      center: "Gyan Vatika - Patna",
+      activity: "Tree Plantation",
+      date: "2025-01-05",
+      status: "Open"
+    },
+    {
+      id: "GVL102",
+      center: "Gyan Vatika - Gaya",
+      activity: "Cleanliness Drive",
+      date: "2025-01-08",
+      status: "Pending"
+    },
+    {
+      id: "GVL103",
+      center: "Gyan Vatika - Nalanda",
+      activity: "Awareness Program",
+      date: "2025-01-12",
+      status: "Closed"
+    }
+  ];
+
+  function loadLogs() {
+    const tableBody = document.getElementById("logTable");
+    tableBody.innerHTML = "";
+
+    gyanVatikaLogs.forEach((log, index) => {
+      let statusClass = "pending";
+      if (log.status === "Open") statusClass = "open";
+      if (log.status === "Closed") statusClass = "closed";
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${log.id}</td>
+        <td>${log.center}</td>
+        <td>${log.activity}</td>
+        <td>${log.date}</td>
+        <td><span class="status ${statusClass}">${log.status}</span></td>
+        <td>
+          <button class="btn btn-open" onclick="updateStatus(${index}, 'Open')">Open</button>
+          <button class="btn btn-close" onclick="updateStatus(${index}, 'Closed')">Close</button>
+        </td>
+      `;
+      tableBody.appendChild(row);
+    });
+  }
+
+  function updateStatus(index, newStatus) {
+    gyanVatikaLogs[index].status = newStatus;
+    loadLogs();
+  }
+
+  loadLogs();
+</script>
+
+</body>
+</html>

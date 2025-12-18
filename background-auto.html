@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Background Image</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 1s ease-in-out;
+      font-family: Arial, sans-serif;
+    }
+
+    .content {
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      padding: 40px;
+      width: fit-content;
+      margin: 100px auto;
+      border-radius: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <h1>Auto Background Image</h1>
+    <p>Background changes automatically</p>
+  </div>
+
+  <script>
+    const images = [
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+      "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d",
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+    ];
+
+    let index = 0;
+
+    function changeBackground() {
+      document.body.style.backgroundImage = `url('${images[index]}')`;
+      index = (index + 1) % images.length;
+    }
+
+    // Initial background
+    changeBackground();
+
+    // Change every 4 seconds
+    setInterval(changeBackground, 4000);
+  </script>
+
+</body>
+</html>

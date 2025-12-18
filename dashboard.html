@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspector Home - Main Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     
+    
+
+    <header class="header">
+        <h1> Agricultural Monitoring System(Bihar) </h1>
+        <div class="user-info">
+            <span>Welcome, Inspector Name</span>
+            <a href="Login.html" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <h2>Dashboard Overview</h2>
+        
+        <div class="module-grid">
+            
+            <a href="farmer-registration.html" class="module-card primary-card">
+                <h3>① Farmer Registration</h3>
+                <p>Register new farmers and input initial data.</p>
+            </a>
+            
+            <a href="approval-module.html" class="module-card secondary-card">
+                <h3>② Registration Approval Module</h3>
+                <p>Review and approve/reject pending farmer registrations.</p>
+            </a>
+
+            <a href="status-check.html" class="module-card secondary-card">
+                <h3>③ Registration Status Check</h3>
+                <p>Search and display basic farmer verification status.</p>
+            </a>
+
+            <a href="inspection-form.html" class="module-card primary-card">
+                <h3>④ Inspection Module</h3>
+                <p>Perform and submit new Farmer Inspections (SI).</p>
+            </a>
+            
+            <a href="gv-activity.html" class="module-card primary-card">
+                <h3>⑤ Gyan Vatika (G.V.) Log</h3>
+                <p>Log details of G.V. activities, participants, and location.</p>
+            </a>
+
+             <a href="https://vahan.parivahan.gov.in/nrservices/">
+                <button class="Gyan">Go to Gyan Wahan </button>
+             </a>
+
+        </div>
+    </main>
+    <script>
+
+        const images = [
+  "IMAGE_LINK_1",
+  "IMAGE_LINK_2",
+  "IMAGE_LINK_3"
+];
+
+let index = 0;
+setInterval(() => {
+  document.body.style.backgroundImage = `url('${images[index]}')`;
+  index = (index + 1) % images.length;
+}, 4000);
+
+    </script>
+</body>
+</html>

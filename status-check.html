@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registration Status Check</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .module-container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2c7be5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1a68d1;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 6px;
+      display: none;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .approved {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .rejected {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .notfound {
+      background: #e2e3e5;
+      color: #383d41;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="module-container">
+    <h2>Check Registration Status</h2>
+
+    <label for="regId">Registration ID</label>
+    <input type="text" id="regId" placeholder="Enter Registration ID" />
+
+    <button onclick="checkStatus()">Check Status</button>
+
+    <div id="statusResult" class="result"></div>
+  </div>
+
+  <script>
+    // Dummy registration data (replace with backend later)
+    const registrations = {
+      "REG101": { name: "Rahul Kumar", status: "Approved" },
+      "REG102": { name: "Anita Sharma", status: "Pending" },
+      "REG103": { name: "Rohit Singh", status: "Rejected" }
+    };
+
+    function checkStatus() {
+      const regId = document.getElementById("regId").value.trim();
+      const resultBox = document.getElementById("statusResult");
+
+      if (regId === "") {
+        resultBox.style.display = "block";
+        resultBox.className = "result notfound";
+        resultBox.innerHTML = "Please enter a Registration ID";
+        return;
+      }
+
+      if (registrations[regId]) {
+        const user = registrations[regId];
+        let statusClass = "";
+
+        if (user.status === "Approved") statusClass = "approved";
+        if (user.status === "Pending") statusClass = "pending";
+        if (user.status === "Rejected") statusClass = "rejected";
+
+        resultBox.style.display = "block";
+        resultBox.className = "result " + statusClass;
+        resultBox.innerHTML = `Name: ${user.name}<br>Status: ${user.status}`;
+      } else {
+        resultBox.style.display = "block";
+        resultBox.className = "result notfound";
+        resultBox.innerHTML = "Registration ID not found";
+      }
+    }
+  </script>
+
+</body>
+</html>
